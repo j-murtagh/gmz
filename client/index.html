@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>HEXFALL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Landing screen -->
+    <div id="landing" class="screen active">
+      <div class="landing-bg"></div>
+      <div class="landing-content">
+        <div class="logo">
+          <span class="logo-hex">⬡</span>
+          <h1>HEXFALL</h1>
+          <p class="tagline">Claim. Build. Conquer.</p>
+        </div>
+        <form id="join-form" class="join-form">
+          <input id="player-name" type="text" placeholder="Enter your name" maxlength="20" autocomplete="off" />
+          <div class="faction-select">
+            <label class="faction-btn ember" data-faction="EMBER">
+              <input type="radio" name="faction" value="EMBER" />
+              <span class="faction-icon">🔥</span>
+              <span class="faction-name">EMBER</span>
+            </label>
+            <label class="faction-btn tide" data-faction="TIDE">
+              <input type="radio" name="faction" value="TIDE" />
+              <span class="faction-icon">🌊</span>
+              <span class="faction-name">TIDE</span>
+            </label>
+            <label class="faction-btn verdant" data-faction="VERDANT">
+              <input type="radio" name="faction" value="VERDANT" />
+              <span class="faction-icon">🌿</span>
+              <span class="faction-name">VERDANT</span>
+            </label>
+          </div>
+          <button type="submit" class="btn-join">Enter the World</button>
+          <div id="join-error" class="error-msg hidden"></div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Connecting screen -->
+    <div id="connecting" class="screen">
+      <div class="connecting-content">
+        <div class="spinner"></div>
+        <p id="connect-status">Connecting to server...</p>
+      </div>
+    </div>
+
+    <!-- Offline report modal -->
+    <div id="offline-report" class="modal hidden">
+      <div class="modal-content">
+        <h2>While You Were Away</h2>
+        <div id="offline-summary"></div>
+        <button class="btn-primary" onclick="document.getElementById('offline-report').classList.add('hidden')">
+          Resume
+        </button>
+      </div>
+    </div>
+
+    <!-- Game screen -->
+    <div id="game" class="screen">
+      <!-- Three.js canvas -->
+      <canvas id="game-canvas"></canvas>
+
+      <!-- Top bar -->
+      <div id="top-bar">
+        <div class="top-left">
+          <div class="faction-badge" id="my-faction-badge"></div>
+          <div class="player-name-display" id="player-name-display"></div>
+        </div>
+        <div class="resources" id="resources">
+          <div class="res-item" data-res="crystal">
+            <span class="res-icon">💎</span>
+            <span class="res-val" id="res-crystal">0</span>
+          </div>
+          <div class="res-item" data-res="ore">
+            <span class="res-icon">⛏</span>
+            <span class="res-val" id="res-ore">0</span>
+          </div>
+          <div class="res-item" data-res="biomass">
+            <span class="res-icon">🌿</span>
+            <span class="res-val" id="res-biomass">0</span>
+          </div>
+          <div class="res-item" data-res="flux">
+            <span class="res-icon">⚡</span>
+            <span class="res-val" id="res-flux">0</span>
+          </div>
+        </div>
+        <div class="season-bar-wrap">
+          <div class="season-label">OBELISK</div>
+          <div class="season-bar" id="season-bar">
+            <div class="season-seg ember" id="season-ember" style="width:0%"></div>
+            <div class="season-seg tide" id="season-tide" style="width:0%"></div>
+            <div class="season-seg verdant" id="season-verdant" style="width:0%"></div>
+          </div>
+          <div class="season-holder" id="season-holder">–</div>
+        </div>
+        <button class="icon-btn" id="leaderboard-btn" title="Leaderboard">🏆</button>
+        <button class="icon-btn" id="mute-btn" title="Mute">🔊</button>
+      </div>
+
+      <!-- Notification badges -->
+      <div id="notifications"></div>
+
+      <!-- Ticker feed -->
+      <div id="ticker-feed"></div>
+
+      <!-- Bottom sheet -->
+      <div id="bottom-sheet" class="bottom-sheet collapsed">
+        <div class="bottom-sheet-handle" id="sheet-handle"></div>
+        <div class="bottom-sheet-content">
+          <!-- Hex info tab -->
+          <div id="tab-hex" class="tab-content active">
+            <div id="hex-info">
+              <p class="empty-state">Select a hex to view actions</p>
+            </div>
+          </div>
+          <!-- Market tab -->
+          <div id="tab-market" class="tab-content">
+            <div id="market-ui"></div>
+          </div>
+          <!-- Leaderboard tab -->
+          <div id="tab-leaderboard" class="tab-content">
+            <div id="leaderboard-ui"></div>
+          </div>
+        </div>
+        <div class="tab-bar">
+          <button class="tab-btn active" data-tab="hex">MAP</button>
+          <button class="tab-btn" data-tab="market">MARKET</button>
+          <button class="tab-btn" data-tab="leaderboard">RANKS</button>
+        </div>
+      </div>
+
+      <!-- Season winner banner -->
+      <div id="season-winner" class="hidden season-winner-banner"></div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "@hexfall/shared",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "constants.js",
+  "exports": {
+    "./constants": "./constants.js",
+    "./hexGrid": "./hexGrid.js",
+    "./worldGen": "./worldGen.js",
+    "./market": "./market.js"
+  }
+}
